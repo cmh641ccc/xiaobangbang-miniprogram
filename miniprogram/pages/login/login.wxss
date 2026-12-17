@@ -1,0 +1,98 @@
+.login-page {
+  min-height: 100vh;
+  padding: 120rpx 56rpx 60rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #2b7de9 0%, #4a95ff 32%, #f5f6fa 32.1%, #f5f6fa 100%);
+}
+
+.brand {
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 56rpx;
+}
+
+.brand-icon {
+  width: 120rpx;
+  height: 120rpx;
+  line-height: 120rpx;
+  margin: 0 auto 24rpx;
+  border-radius: 32rpx;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 56rpx;
+  font-weight: 700;
+}
+
+.brand-title {
+  font-size: 44rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.brand-sub {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  opacity: 0.85;
+}
+
+.feature-list {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 36rpx 32rpx;
+  box-shadow: 0 8rpx 30rpx rgba(43, 125, 233, 0.12);
+  margin-bottom: 48rpx;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  font-size: 26rpx;
+  color: #4a5058;
+  line-height: 1.7;
+  margin-bottom: 18rpx;
+}
+
+.feature-item:last-child {
+  margin-bottom: 0;
+}
+
+.dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #2b7de9;
+  margin: 16rpx 16rpx 0 0;
+  flex-shrink: 0;
+}
+
+.actions {
+  margin-top: 40rpx;
+}
+
+.dev-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}
+
+.dev-btn {
+  flex: 1;
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  border-radius: 38rpx;
+  border: 1rpx solid #c9dcff;
+  color: #2b7de9;
+  font-size: 26rpx;
+  background: #ffffff;
+}
+
+.dev-btn + .dev-btn {
+  margin-left: 20rpx;
+}
+
+.agree {
+  margin-top: 40rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #9aa0a8;
+}

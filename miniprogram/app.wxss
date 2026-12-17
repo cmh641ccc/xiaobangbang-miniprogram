@@ -1,0 +1,129 @@
+/* ================= 全局样式 ================= */
+page {
+  background-color: #f5f6fa;
+  font-size: 28rpx;
+  color: #2b2f38;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.page {
+  padding: 24rpx;
+  padding-bottom: 40rpx;
+  box-sizing: border-box;
+}
+
+/* 卡片 */
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(43, 125, 233, 0.06);
+}
+
+/* 按钮 */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 84rpx;
+  border-radius: 42rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2b7de9, #4a95ff);
+  color: #ffffff;
+}
+
+.btn-ghost {
+  background: #eef4ff;
+  color: #2b7de9;
+}
+
+.btn-danger {
+  background: #fff0f0;
+  color: #e94b4b;
+}
+
+.btn-disabled {
+  background: #dcdfe6;
+  color: #ffffff;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* 标签 */
+.tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.tag-pending {
+  background: #fff7e6;
+  color: #d48806;
+}
+
+.tag-accepted {
+  background: #e8f3ff;
+  color: #2b7de9;
+}
+
+.tag-completed {
+  background: #eafaf0;
+  color: #1aa260;
+}
+
+.tag-cancelled {
+  background: #f2f3f5;
+  color: #909399;
+}
+
+/* 空状态 / 提示 */
+.empty {
+  padding: 120rpx 40rpx;
+  text-align: center;
+  color: #9aa0a8;
+  font-size: 26rpx;
+  line-height: 1.8;
+}
+
+.tip {
+  text-align: center;
+  color: #9aa0a8;
+  font-size: 24rpx;
+  padding: 24rpx 0;
+}
+
+/* 通用行 */
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.muted {
+  color: #9aa0a8;
+  font-size: 24rpx;
+}
+
+.price {
+  color: #ff6b35;
+  font-weight: 600;
+}
+
+.divider {
+  height: 1rpx;
+  background: #f0f1f3;
+  margin: 20rpx 0;
+}

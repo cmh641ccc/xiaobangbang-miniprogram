@@ -1,0 +1,99 @@
+<view class="page" wx:if="{{task}}">
+  <!-- 基本信息 -->
+  <view class="card">
+    <view class="head">
+      <text class="title">{{task.title}}</text>
+      <text class="tag {{task.statusClass}}">{{task.statusText}}</text>
+    </view>
+    <view class="reward-row">
+      <text class="reward-label">悬赏金额</text>
+      <text class="reward-value">{{task.reward}} 悬赏币</text>
+    </view>
+    <view class="divider"></view>
+    <view class="info-line"><text class="k">任务分类</text><text class="v">{{task.categoryName || '其他'}}</text></view>
+    <view class="info-line"><text class="k">发布时间</text><text class="v">{{task.timeText}}</text></view>
+    <view class="info-line"><text class="k">截止时间</text><text class="v">{{task.deadlineText}}</text></view>
+    <view class="info-line" wx:if="{{task.address}}"><text class="k">取送地址</text><text class="v">{{task.address}}</text></view>
+    <view class="info-line" wx:if="{{task.contact}}"><text class="k">联系方式</text><text class="v">{{task.contact}}</text></view>
+  </view>
+
+  <!-- 任务描述 -->
+  <view class="card">
+    <view class="section-title">任务描述</view>
+    <view class="content">{{task.content}}</view>
+  </view>
+
+  <!-- 双方信息 -->
+  <view class="card">
+    <view class="section-title">任务双方</view>
+    <view class="user-line">
+      <view class="avatar">{{task.publisherInitial}}</view>
+      <view class="flex-1">
+        <view class="uname">{{task.publisher.nickname}}<text class="role">发布者</text></view>
+        <view class="muted">信用分 {{task.publisher.creditScore}}</view>
+      </view>
+    </view>
+    <view class="user-line" wx:if="{{task.accepter}}">
+      <view class="avatar green">{{task.accepterInitial}}</view>
+      <view class="flex-1">
+        <view class="uname">{{task.accepter.nickname}}<text class="role green-role">接单者</text></view>
+        <view class="muted">信用分 {{task.accepter.creditScore}}</view>
+      </view>
+    </view>
+    <view class="muted" wx:else>还没有同学接单</view>
+  </view>
+
+  <!-- 评价列表 -->
+  <view class="card" wx:if="{{task.reviews.length > 0}}">
+    <view class="section-title">任务评价</view>
+    <view class="review-item" wx:for="{{task.reviews}}" wx:key="id">
+      <view class="review-head">
+        <text class="uname">{{item.fromNickname}}</text>
+        <text class="stars">{{item.rating == 5 ? '★★★★★' : item.rating == 4 ? '★★★★☆' : item.rating == 3 ? '★★★☆☆' : item.rating == 2 ? '★★☆☆☆' : '★☆☆☆☆'}}</text>
+      </view>
+      <view class="review-content">{{item.content || '该同学没有填写评价内容'}}</view>
+    </view>
+  </view>
+
+  <!-- 操作区 -->
+  <view class="action-bar">
+    <view
+      wx:for="{{actions}}"
+      wx:key="key"
+      class="btn btn-{{item.type}} action-btn"
+      data-key="{{item.key}}"
+      bindtap="onAction"
+    >
+      {{item.text}}
+    </view>
+  </view>
+
+  <!-- 评价弹窗 -->
+  <view class="mask" wx:if="{{showReview}}" bindtap="closeReview">
+    <view class="dialog" catchtap="noop">
+      <view class="dialog-title">评价对方</view>
+      <view class="star-row">
+        <text
+          wx:for="{{stars}}"
+          wx:key="*this"
+          class="star {{reviewRating >= item ? 'on' : ''}}"
+          data-value="{{item}}"
+          bindtap="onPickStar"
+        >★</text>
+      </view>
+      <textarea
+        class="dialog-input"
+        placeholder="说说这次合作的感受（选填）"
+        maxlength="300"
+        value="{{reviewContent}}"
+        bindinput="onReviewInput"
+      />
+      <view class="dialog-actions">
+        <view class="btn btn-ghost dialog-btn" bindtap="closeReview">取消</view>
+        <view class="btn btn-primary dialog-btn" bindtap="submitReview">提交评价</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="empty" wx:elif="{{!loading}}">任务不存在或已删除</view>

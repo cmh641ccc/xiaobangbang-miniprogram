@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="校帮帮 Web 端任务大厅：原生 HTML/CSS/JavaScript 实现的校园互助跑腿任务匹配页面。"
+    />
+    <title>校帮帮 · 校园互助任务大厅</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b7de9'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white' font-family='Microsoft YaHei, sans-serif'%3E%E6%A0%A1%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./" aria-label="校帮帮首页">
+          <span class="brand-mark">校</span>
+          <span class="brand-text">
+            <strong>校帮帮</strong>
+            <small>校园 C2C 互助跑腿 · Web 端任务大厅</small>
+          </span>
+        </a>
+
+        <div class="user-panel">
+          <label class="user-select" for="userSelect">
+            <span>演示身份</span>
+            <select id="userSelect"></select>
+          </label>
+          <button class="stat stat-btn" id="walletBtn" type="button" title="查看钱包流水">
+            <span>悬赏币 · 钱包</span>
+            <strong id="balance">0</strong>
+          </button>
+          <div class="stat">
+            <span>信用分</span>
+            <strong id="credit">100</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">校园互助 · 让闲置时间更有价值</p>
+          <h1>有事找同学，互助更轻松</h1>
+          <p class="hero-sub">
+            发布跑腿悬赏，或接一单赚取悬赏币。任务状态、钱包余额与操作记录都保存在本地，适合前端练习与演示。
+          </p>
+        </div>
+        <button class="btn btn-primary btn-lg" id="publishBtn" type="button">+ 发布任务</button>
+      </section>
+
+      <section class="filters panel" aria-label="任务筛选">
+        <div class="search-box">
+          <label class="search-label" for="searchInput">搜索任务</label>
+          <div class="search-control">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="搜索标题、描述、地点或分类..."
+              autocomplete="off"
+            />
+            <button class="btn btn-ghost btn-sm" id="clearSearch" type="button">清空</button>
+          </div>
+        </div>
+
+        <div class="chip-row" id="categoryChips" aria-label="任务分类"></div>
+
+        <div class="filter-row">
+          <label class="select-label" for="statusSelect">状态</label>
+          <select id="statusSelect">
+            <option value="all">全部状态</option>
+            <option value="pending">待接单</option>
+            <option value="accepted">已接单</option>
+            <option value="completed">已完成</option>
+            <option value="cancelled">已取消</option>
+          </select>
+          <button class="chip" id="mineToggle" type="button" aria-pressed="false">只看我的</button>
+          <span class="result-count" id="resultCount"></span>
+        </div>
+      </section>
+
+      <section class="task-section" aria-live="polite">
+        <div class="section-head">
+          <h2>任务大厅</h2>
+          <span class="section-note" id="listHint"></span>
+        </div>
+        <div class="task-grid" id="taskGrid"></div>
+        <div class="pagination" id="pagination"></div>
+      </section>
+
+      <footer class="footer">
+        <span>校帮帮 · 原生 HTML / CSS / JavaScript 演示项目，数据保存在浏览器 localStorage</span>
+        <button class="link-btn" id="resetBtn" type="button">重置演示数据</button>
+      </footer>
+    </main>
+
+    <div class="modal-overlay" id="publishModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="publishTitle">
+        <div class="modal-head">
+          <h3 id="publishTitle">发布悬赏任务</h3>
+          <button class="icon-btn" data-close-modal type="button" aria-label="关闭">×</button>
+        </div>
+        <form id="publishForm" class="form-grid" novalidate>
+          <label class="field field-wide">
+            任务标题
+            <input name="title" type="text" maxlength="80" placeholder="例如：帮忙代取中通快递" required />
+          </label>
+          <label class="field">
+            任务分类
+            <select name="category" required></select>
+          </label>
+          <label class="field">
+            悬赏金额（币）
+            <input name="reward" type="number" min="1" step="1" placeholder="例如：10" required />
+          </label>
+          <label class="field">
+            截止时间
+            <input name="deadline" type="datetime-local" required />
+          </label>
+          <label class="field">
+            取送地点
+            <input name="address" type="text" maxlength="120" placeholder="例如：菜鸟驿站 → 5 号宿舍楼" />
+          </label>
+          <label class="field">
+            联系方式
+            <input name="contact" type="text" maxlength="50" placeholder="例如：微信联系" />
+          </label>
+          <label class="field field-wide">
+            任务描述
+            <textarea
+              name="content"
+              rows="3"
+              maxlength="500"
+              placeholder="写清楚任务内容、时间和注意事项..."
+              required
+            ></textarea>
+          </label>
+          <div class="form-error field-wide" id="publishError" role="alert"></div>
+          <div class="modal-actions field-wide">
+            <button class="btn btn-ghost" type="button" data-close-modal>取消</button>
+            <button class="btn btn-primary" type="submit">发布并冻结悬赏币</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="detailModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <div class="modal-head">
+          <h3 id="detailTitle">任务详情</h3>
+          <button class="icon-btn" data-close-modal type="button" aria-label="关闭">×</button>
+        </div>
+        <div id="detailBody"></div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="walletModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="walletTitle">
+        <div class="modal-head">
+          <h3 id="walletTitle">我的钱包</h3>
+          <button class="icon-btn" data-close-modal type="button" aria-label="关闭">×</button>
+        </div>
+        <div id="walletBody"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

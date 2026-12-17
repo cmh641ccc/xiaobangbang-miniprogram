@@ -1,0 +1,27 @@
+{
+  "name": "campus-helper-server",
+  "version": "1.0.0",
+  "description": "校园C2C互助跑腿与悬赏平台 - 后端服务",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "init:db": "node scripts/init-db.js"
+  },
+  "keywords": [
+    "campus",
+    "errand",
+    "express",
+    "mysql",
+    "jwt"
+  ],
+  "author": "程明浩",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.0"
+  }
+}

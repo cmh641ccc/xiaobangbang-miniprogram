@@ -1,0 +1,102 @@
+<view class="page">
+  <!-- 数据概览 -->
+  <view class="stat-grid" wx:if="{{stats}}">
+    <view class="stat-box">
+      <text class="num">{{stats.userTotal}}</text>
+      <text class="lab">用户总数</text>
+    </view>
+    <view class="stat-box">
+      <text class="num">{{stats.taskTotal}}</text>
+      <text class="lab">任务总数</text>
+    </view>
+    <view class="stat-box">
+      <text class="num">{{stats.pendingTotal}}</text>
+      <text class="lab">待接单</text>
+    </view>
+    <view class="stat-box">
+      <text class="num">{{stats.completedTotal}}</text>
+      <text class="lab">已完成</text>
+    </view>
+    <view class="stat-box">
+      <text class="num orange">{{stats.settledAmount}}</text>
+      <text class="lab">已结算悬赏币</text>
+    </view>
+    <view class="stat-box">
+      <text class="num red">{{stats.appealPending + stats.reportPending}}</text>
+      <text class="lab">待处理申诉/举报</text>
+    </view>
+  </view>
+
+  <!-- 切换 -->
+  <view class="tabs">
+    <view class="tab {{tab === 'tasks' ? 'active' : ''}}" data-tab="tasks" bindtap="switchTab">任务管理</view>
+    <view class="tab {{tab === 'appeals' ? 'active' : ''}}" data-tab="appeals" bindtap="switchTab">
+      申诉({{stats.appealPending}})
+    </view>
+    <view class="tab {{tab === 'reports' ? 'active' : ''}}" data-tab="reports" bindtap="switchTab">
+      举报({{stats.reportPending}})
+    </view>
+  </view>
+
+  <!-- 任务 -->
+  <block wx:if="{{tab === 'tasks'}}">
+    <view class="card item" wx:for="{{tasks}}" wx:key="id">
+      <view class="item-head">
+        <text class="item-title" data-id="{{item.id}}" bindtap="goDetail">{{item.title}}</text>
+        <text class="tag tag-cancelled" wx:if="{{item.status === 'cancelled'}}">已下架</text>
+        <text class="tag tag-pending" wx:else>{{item.statusText}}</text>
+      </view>
+      <view class="muted">{{item.publisherNickname}} · {{item.reward}} 币 · {{item.timeText}}</view>
+      <view class="muted red" wx:if="{{item.reportCount > 0}}">被举报 {{item.reportCount}} 次</view>
+      <view class="row-actions">
+        <view class="mini-btn" data-id="{{item.id}}" bindtap="goDetail">查看</view>
+        <view
+          class="mini-btn danger"
+          wx:if="{{item.status !== 'cancelled'}}"
+          data-id="{{item.id}}"
+          bindtap="onTakedown"
+        >下架</view>
+      </view>
+    </view>
+    <view wx:if="{{tasks.length === 0}}" class="empty">暂无任务</view>
+  </block>
+
+  <!-- 申诉 -->
+  <block wx:elif="{{tab === 'appeals'}}">
+    <view class="card item" wx:for="{{appeals}}" wx:key="id">
+      <view class="item-head">
+        <text class="item-title">{{item.taskTitle}}</text>
+        <text class="tag {{item.status === 'pending' ? 'tag-pending' : (item.status === 'resolved' ? 'tag-completed' : 'tag-cancelled')}}">
+          {{item.status === 'pending' ? '待处理' : (item.status === 'resolved' ? '已支持' : '已驳回')}}
+        </text>
+      </view>
+      <view class="muted">申诉人：{{item.userNickname}} · 悬赏 {{item.reward}} 币</view>
+      <view class="reason">{{item.reason}}</view>
+      <view class="result" wx:if="{{item.result}}">处理结果：{{item.result}}</view>
+      <view class="row-actions" wx:if="{{item.status === 'pending'}}">
+        <view class="mini-btn" data-id="{{item.id}}" data-action="resolve" bindtap="onHandleAppeal">支持申诉</view>
+        <view class="mini-btn danger" data-id="{{item.id}}" data-action="reject" bindtap="onHandleAppeal">驳回</view>
+      </view>
+    </view>
+    <view wx:if="{{appeals.length === 0}}" class="empty">暂无申诉</view>
+  </block>
+
+  <!-- 举报 -->
+  <block wx:else>
+    <view class="card item" wx:for="{{reports}}" wx:key="id">
+      <view class="item-head">
+        <text class="item-title" data-id="{{item.taskId}}" bindtap="goDetail">{{item.taskTitle}}</text>
+        <text class="tag {{item.status === 'pending' ? 'tag-pending' : 'tag-completed'}}">
+          {{item.status === 'pending' ? '待处理' : '已处理'}}
+        </text>
+      </view>
+      <view class="muted">举报人：{{item.reporterNickname}} · {{item.timeText}}</view>
+      <view class="reason">{{item.reason}}</view>
+      <view class="row-actions" wx:if="{{item.status === 'pending'}}">
+        <view class="mini-btn" data-id="{{item.id}}" bindtap="onHandleReport">标记已处理</view>
+        <view class="mini-btn danger" data-id="{{item.taskId}}" bindtap="onTakedown">下架任务</view>
+      </view>
+    </view>
+    <view wx:if="{{reports.length === 0}}" class="empty">暂无举报</view>
+  </block>
+</view>

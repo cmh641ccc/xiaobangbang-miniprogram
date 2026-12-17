@@ -1,0 +1,90 @@
+<view class="page" wx:if="{{user}}">
+  <!-- 用户卡片 -->
+  <view class="profile-card">
+    <view class="avatar">{{userInitial}}</view>
+    <view class="flex-1">
+      <view class="nickname">{{user.nickname}}<text class="role-tag" wx:if="{{isAdmin}}">管理员</text></view>
+      <view class="credit-line">
+        <text class="credit">信用分 {{user.creditScore}}</text>
+        <text class="dot">·</text>
+        <text>学号 {{user.studentNo || '未填写'}}</text>
+      </view>
+    </view>
+    <view class="edit" bindtap="onEditProfile">编辑</view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stat-row">
+    <view class="stat-item" bindtap="goOrders">
+      <text class="stat-num">{{stats.publishedCount}}</text>
+      <text class="stat-label">发布</text>
+    </view>
+    <view class="stat-item" bindtap="goOrders">
+      <text class="stat-num">{{stats.acceptedCount}}</text>
+      <text class="stat-label">接单</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.finishedCount}}</text>
+      <text class="stat-label">完成</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.avgRating || '-'}}</text>
+      <text class="stat-label">评分</text>
+    </view>
+  </view>
+
+  <!-- 钱包 -->
+  <view class="card wallet-card" bindtap="goWallet">
+    <view class="flex-1">
+      <view class="muted">我的悬赏币</view>
+      <view class="coin-value">{{user.coinBalance}}</view>
+    </view>
+    <view class="go">明细 ›</view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="card menu">
+    <view class="menu-item" bindtap="goOrders">
+      <text>我的任务</text><text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goWallet">
+      <text>悬赏币明细</text><text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goReviews">
+      <text>我收到的评价</text><text class="arrow">›</text>
+    </view>
+    <view class="menu-item" wx:if="{{isAdmin}}" bindtap="goAdmin">
+      <text>管理后台</text><text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 我收到的评价 -->
+  <view class="card" wx:if="{{reviews.length > 0}}">
+    <view class="section-title">我收到的评价</view>
+    <view class="appeal-item" wx:for="{{reviews}}" wx:key="id">
+      <view class="appeal-head">
+        <text class="appeal-title">{{item.taskTitle}}</text>
+        <text class="stars">{{item.rating == 5 ? '★★★★★' : item.rating == 4 ? '★★★★☆' : item.rating == 3 ? '★★★☆☆' : item.rating == 2 ? '★★☆☆☆' : '★☆☆☆☆'}}</text>
+      </view>
+      <view class="appeal-reason">{{item.content || '对方没有填写评价内容'}}</view>
+      <view class="appeal-result">来自 {{item.fromNickname}}</view>
+    </view>
+  </view>
+
+  <!-- 我的申诉 -->
+  <view class="card" wx:if="{{appeals.length > 0}}">
+    <view class="section-title">我的申诉</view>
+    <view class="appeal-item" wx:for="{{appeals}}" wx:key="id">
+      <view class="appeal-head">
+        <text class="appeal-title">{{item.taskTitle}}</text>
+        <text class="tag {{item.status === 'pending' ? 'tag-pending' : (item.status === 'resolved' ? 'tag-completed' : 'tag-cancelled')}}">
+          {{item.status === 'pending' ? '处理中' : (item.status === 'resolved' ? '已处理' : '已驳回')}}
+        </text>
+      </view>
+      <view class="appeal-reason">{{item.reason}}</view>
+      <view class="appeal-result" wx:if="{{item.result}}">处理结果：{{item.result}}</view>
+    </view>
+  </view>
+
+  <view class="btn btn-ghost btn-block logout" bindtap="onLogout">退出登录</view>
+</view>

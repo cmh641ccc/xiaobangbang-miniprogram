@@ -1,0 +1,75 @@
+<view class="page">
+  <!-- 顶部余额条 -->
+  <view class="wallet-bar" bindtap="goWallet">
+    <view class="wallet-left">
+      <text class="wallet-label">我的悬赏币</text>
+      <text class="wallet-value">{{balance}}</text>
+    </view>
+    <view class="wallet-right" bindtap="goPublish">发布悬赏 ›</view>
+  </view>
+
+  <!-- 搜索 -->
+  <view class="search-bar">
+    <input
+      class="search-input"
+      placeholder="搜索任务关键词，如「快递」「打印」"
+      value="{{keyword}}"
+      confirm-type="search"
+      bindinput="onKeywordInput"
+      bindconfirm="onSearch"
+    />
+    <view wx:if="{{keyword}}" class="search-clear" bindtap="onClearKeyword">×</view>
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <!-- 分类 -->
+  <scroll-view class="cat-scroll" scroll-x="true" enhanced show-scrollbar="{{false}}">
+    <view class="cat {{activeCategory === 0 ? 'active' : ''}}" data-id="0" bindtap="onSelectCategory">
+      全部
+    </view>
+    <view
+      wx:for="{{categories}}"
+      wx:key="id"
+      class="cat {{activeCategory === item.id ? 'active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onSelectCategory"
+    >
+      {{item.name}}
+    </view>
+  </scroll-view>
+
+  <!-- 任务列表 -->
+  <view class="list">
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="card task-card"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+    >
+      <view class="task-head">
+        <text class="task-title">{{item.title}}</text>
+        <text class="task-reward">{{item.reward}} 币</text>
+      </view>
+
+      <view class="task-desc">{{item.content}}</view>
+
+      <view class="task-meta">
+        <text class="tag tag-pending">{{item.categoryName || '其他'}}</text>
+        <text class="muted">{{item.timeText}} 发布</text>
+      </view>
+
+      <view class="task-foot">
+        <text class="muted">发布人：{{item.publisher.nickname}}</text>
+        <text class="credit">信用分 {{item.publisher.creditScore}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="tip">加载中...</view>
+    <view wx:if="{{!loading && list.length === 0}}" class="empty">
+      <view>还没有待接的悬赏任务</view>
+      <view>点击上方「发布悬赏」发布第一个吧～</view>
+    </view>
+    <view wx:if="{{!loading && list.length > 0 && !hasMore}}" class="tip">— 没有更多了 —</view>
+  </view>
+</view>

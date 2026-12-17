@@ -1,0 +1,116 @@
+.stat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.stat-box {
+  width: calc((100% - 32rpx) / 3);
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 18rpx;
+  padding: 26rpx 16rpx;
+  text-align: center;
+}
+
+.num {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #2b7de9;
+}
+
+.num.orange {
+  color: #ff6b35;
+}
+
+.num.red {
+  color: #e94b4b;
+}
+
+.lab {
+  font-size: 21rpx;
+  color: #9aa0a8;
+}
+
+.tabs {
+  display: flex;
+  background: #ffffff;
+  border-radius: 40rpx;
+  padding: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 25rpx;
+  color: #6b7280;
+  border-radius: 32rpx;
+}
+
+.tab.active {
+  background: #2b7de9;
+  color: #ffffff;
+}
+
+.item {
+  padding: 24rpx 28rpx;
+}
+
+.item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.item-title {
+  flex: 1;
+  font-size: 29rpx;
+  font-weight: 600;
+  margin-right: 16rpx;
+  line-height: 1.5;
+}
+
+.reason {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  color: #6b7280;
+  line-height: 1.6;
+  background: #f7f8fa;
+  border-radius: 12rpx;
+  padding: 16rpx;
+}
+
+.result {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #1aa260;
+}
+
+.red {
+  color: #e94b4b;
+}
+
+.row-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 18rpx;
+}
+
+.mini-btn {
+  padding: 10rpx 28rpx;
+  border-radius: 28rpx;
+  background: #eef4ff;
+  color: #2b7de9;
+  font-size: 24rpx;
+}
+
+.mini-btn.danger {
+  background: #fff0f0;
+  color: #e94b4b;
+}

@@ -1,0 +1,35 @@
+<view class="login-page">
+  <view class="brand">
+    <view class="brand-icon">跑</view>
+    <view class="brand-title">校园 C2C 互助跑腿</view>
+    <view class="brand-sub">发布悬赏 · 接单赚币 · 信用互评</view>
+  </view>
+
+  <view class="feature-list">
+    <view class="feature-item">
+      <text class="dot"></text>
+      <text>悬赏币预冻结，干完活一定拿得到酬劳</text>
+    </view>
+    <view class="feature-item">
+      <text class="dot"></text>
+      <text>双向信用积分，违约就要掉分</text>
+    </view>
+    <view class="feature-item">
+      <text class="dot"></text>
+      <text>有争议可申诉，管理员中立处理</text>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="btn btn-primary btn-block" loading="{{loading}}" bindtap="onWxLogin">
+      微信一键登录
+    </button>
+
+    <view class="dev-row">
+      <view class="dev-btn" data-account="student" bindtap="onDevLogin">体验学生账号</view>
+      <view class="dev-btn" data-account="admin" bindtap="onDevLogin">体验管理员</view>
+    </view>
+
+    <view class="agree">登录即表示同意遵守校园互助平台使用规范</view>
+  </view>
+</view>

@@ -1,0 +1,24 @@
+<view class="page">
+  <view class="balance-card">
+    <view class="label">当前悬赏币余额</view>
+    <view class="value">{{balance}}</view>
+    <view class="desc">悬赏币用于发布悬赏任务，完成任务即可赚取</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">收支明细</view>
+
+    <view class="log-item" wx:for="{{logs}}" wx:key="id">
+      <view class="flex-1">
+        <view class="log-remark">{{item.remark}}</view>
+        <view class="muted">{{item.timeText}} · {{item.typeText}}</view>
+      </view>
+      <view class="log-right">
+        <view class="amount {{item.income ? 'income' : 'expense'}}">{{item.amountText}}</view>
+        <view class="muted">余 {{item.balanceAfter}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{!loading && logs.length === 0}}" class="empty">还没有悬赏币收支记录</view>
+  </view>
+</view>

@@ -1,0 +1,96 @@
+<view class="page">
+  <view class="balance-tip">
+    <text>当前可用悬赏币：</text>
+    <text class="coin">{{balance}}</text>
+    <text class="hint">发布后对应金额会被冻结，任务完成后结算给接单同学</text>
+  </view>
+
+  <view class="card form-card">
+    <view class="form-item">
+      <text class="label">任务标题</text>
+      <input
+        class="input"
+        placeholder="如：帮忙代取一个中通快递"
+        maxlength="80"
+        value="{{form.title}}"
+        data-field="title"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">任务分类</text>
+      <picker mode="selector" range="{{categoryNames}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker-value">
+          {{categoryNames[categoryIndex] || '请选择分类'}}
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">悬赏金额（悬赏币）</text>
+      <input
+        class="input"
+        type="digit"
+        placeholder="建议 5 - 50"
+        value="{{form.reward}}"
+        data-field="reward"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">任务描述</text>
+      <textarea
+        class="textarea"
+        placeholder="写清楚要做什么、在哪里、有什么要求，方便同学判断能不能接"
+        maxlength="500"
+        auto-height
+        value="{{form.content}}"
+        data-field="content"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">取送地址</text>
+      <input
+        class="input"
+        placeholder="如：菜鸟驿站 → 5 号宿舍楼"
+        maxlength="120"
+        value="{{form.address}}"
+        data-field="address"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">联系方式</text>
+      <input
+        class="input"
+        placeholder="微信号 / 手机号 / 宿舍号"
+        maxlength="50"
+        value="{{form.contact}}"
+        data-field="contact"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">截止时间</text>
+      <view class="deadline-row">
+        <picker mode="date" value="{{form.deadlineDate}}" bindchange="onDateChange">
+          <view class="picker-value small">{{form.deadlineDate || '选择日期'}}</view>
+        </picker>
+        <picker mode="time" value="{{form.deadlineTime}}" bindchange="onTimeChange">
+          <view class="picker-value small">{{form.deadlineTime || '选择时间'}}</view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <view class="btn btn-primary btn-block" bindtap="onSubmit">
+    {{submitting ? '发布中...' : '确认发布并冻结悬赏币'}}
+  </view>
+</view>
